@@ -1,0 +1,1083 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced wiggle animation to be more obvious and pronounced */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  15% {
+    transform: rotate(3deg) scale(1.02);
+  }
+  30% {
+    transform: rotate(-2deg) scale(1.01);
+  }
+  45% {
+    transform: rotate(4deg) scale(1.03);
+  }
+  60% {
+    transform: rotate(-3deg) scale(1.01);
+  }
+  75% {
+    transform: rotate(2deg) scale(1.02);
+  }
+  90% {
+    transform: rotate(-1deg) scale(1.01);
+  }
+}
+
+/* Adding flip animation for section changes */
+@keyframes flip {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(180deg) scale(0.8);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Replacing 2D orbit animations with 3D Saturn ring-like orbital motion */
+@keyframes orbit-smooth-1 {
+  0% {
+    transform: rotateX(-15deg) rotateY(0deg) translateZ(0px) rotate(0deg) translateX(200px) rotate(0deg) scale(1);
+    filter: brightness(1.4) contrast(1.3) drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
+  }
+  25% {
+    transform: rotateX(-15deg) rotateY(0deg) translateZ(80px) rotate(90deg) translateX(200px) rotate(-90deg) scale(1.1);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px -8px 20px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    transform: rotateX(-15deg) rotateY(0deg) translateZ(0px) rotate(180deg) translateX(200px) rotate(-180deg) scale(1);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(0 0 8px rgba(0, 0, 0, 0.8));
+  }
+  75% {
+    transform: rotateX(-15deg) rotateY(0deg) translateZ(-80px) rotate(270deg) translateX(200px) rotate(-270deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-15px 0 15px rgba(0, 0, 0, 0.4));
+  }
+  100% {
+    transform: rotateX(-15deg) rotateY(0deg) translateZ(0px) rotate(360deg) translateX(200px) rotate(-360deg) scale(1);
+    filter: brightness(1.4) contrast(1.3) drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-2 {
+  0% {
+    transform: rotateX(20deg) rotateY(10deg) translateZ(0px) rotate(30deg) translateX(160px) rotate(-30deg) scale(0.95);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(5px -5px 22px rgba(255, 255, 255, 0.4));
+  }
+  25% {
+    transform: rotateX(20deg) rotateY(10deg) translateZ(-60px) rotate(120deg) translateX(160px) rotate(-120deg)
+      scale(0.85);
+    filter: brightness(0.9) contrast(0.9) drop-shadow(12px 5px 14px rgba(0, 0, 0, 0.5));
+  }
+  50% {
+    transform: rotateX(20deg) rotateY(10deg) translateZ(0px) rotate(210deg) translateX(160px) rotate(-210deg)
+      scale(0.95);
+    filter: brightness(0.65) contrast(0.75) drop-shadow(-5px 8px 10px rgba(0, 0, 0, 0.7));
+  }
+  75% {
+    transform: rotateX(20deg) rotateY(10deg) translateZ(60px) rotate(300deg) translateX(160px) rotate(-300deg)
+      scale(1.05);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-12px -5px 16px rgba(0, 0, 0, 0.4));
+  }
+  100% {
+    transform: rotateX(20deg) rotateY(10deg) translateZ(0px) rotate(390deg) translateX(160px) rotate(-390deg)
+      scale(0.95);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(5px -5px 22px rgba(255, 255, 255, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-3 {
+  0% {
+    transform: rotateX(-25deg) rotateY(-15deg) translateZ(0px) rotate(60deg) translateX(220px) rotate(-60deg)
+      scale(1.05);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+  25% {
+    transform: rotateX(-25deg) rotateY(-15deg) translateZ(100px) rotate(150deg) translateX(220px) rotate(-150deg)
+      scale(1.15);
+    filter: brightness(0.75) contrast(0.8) drop-shadow(8px -12px 12px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(-25deg) rotateY(-15deg) translateZ(0px) rotate(240deg) translateX(220px) rotate(-240deg)
+      scale(1.05);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -5px 8px rgba(0, 0, 0, 0.8));
+  }
+  75% {
+    transform: rotateX(-25deg) rotateY(-15deg) translateZ(-100px) rotate(330deg) translateX(220px) rotate(-330deg)
+      scale(0.95);
+    filter: brightness(1.05) contrast(1.05) drop-shadow(-8px 12px 16px rgba(0, 0, 0, 0.35));
+  }
+  100% {
+    transform: rotateX(-25deg) rotateY(-15deg) translateZ(0px) rotate(420deg) translateX(220px) rotate(-420deg)
+      scale(1.05);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+}
+
+@keyframes orbit-smooth-4 {
+  0% {
+    transform: rotateX(30deg) rotateY(20deg) translateZ(0px) rotate(90deg) translateX(180px) rotate(-90deg) scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(30deg) rotateY(20deg) translateZ(-70px) rotate(180deg) translateX(180px) rotate(-180deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(30deg) rotateY(20deg) translateZ(0px) rotate(270deg) translateX(180px) rotate(-270deg) scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(30deg) rotateY(20deg) translateZ(70px) rotate(360deg) translateX(180px) rotate(-360deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(30deg) rotateY(20deg) translateZ(0px) rotate(450deg) translateX(180px) rotate(-450deg) scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-5 {
+  0% {
+    transform: rotateX(-35deg) rotateY(25deg) translateZ(0px) rotate(120deg) translateX(200px) rotate(-120deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-35deg) rotateY(25deg) translateZ(90px) rotate(210deg) translateX(200px) rotate(-210deg)
+      scale(0.95);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-35deg) rotateY(25deg) translateZ(0px) rotate(300deg) translateX(200px) rotate(-300deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-35deg) rotateY(25deg) translateZ(-90px) rotate(390deg) translateX(200px) rotate(-390deg)
+      scale(0.75);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-35deg) rotateY(25deg) translateZ(0px) rotate(480deg) translateX(200px) rotate(-480deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-6 {
+  0% {
+    transform: rotateX(40deg) rotateY(-30deg) translateZ(0px) rotate(150deg) translateX(160px) rotate(-150deg)
+      scale(0.95);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(5px -5px 22px rgba(255, 255, 255, 0.4));
+  }
+  25% {
+    transform: rotateX(40deg) rotateY(-30deg) translateZ(-80px) rotate(240deg) translateX(160px) rotate(-240deg)
+      scale(0.85);
+    filter: brightness(0.9) contrast(0.9) drop-shadow(12px 5px 14px rgba(0, 0, 0, 0.5));
+  }
+  50% {
+    transform: rotateX(40deg) rotateY(-30deg) translateZ(0px) rotate(330deg) translateX(160px) rotate(-330deg)
+      scale(0.95);
+    filter: brightness(0.65) contrast(0.75) drop-shadow(-5px 8px 10px rgba(0, 0, 0, 0.7));
+  }
+  75% {
+    transform: rotateX(40deg) rotateY(-30deg) translateZ(80px) rotate(420deg) translateX(160px) rotate(-420deg)
+      scale(1.05);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-12px -5px 16px rgba(0, 0, 0, 0.4));
+  }
+  100% {
+    transform: rotateX(40deg) rotateY(-30deg) translateZ(0px) rotate(510deg) translateX(160px) rotate(-510deg)
+      scale(0.95);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(5px -5px 22px rgba(255, 255, 255, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-7 {
+  0% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(180deg) translateX(210px) rotate(-180deg)
+      scale(1.05);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+  25% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(110px) rotate(270deg) translateX(210px) rotate(-270deg)
+      scale(1.15);
+    filter: brightness(0.75) contrast(0.8) drop-shadow(8px -12px 12px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(360deg) translateX(210px) rotate(-360deg)
+      scale(1.05);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -5px 8px rgba(0, 0, 0, 0.8));
+  }
+  75% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(-110px) rotate(450deg) translateX(210px) rotate(-450deg)
+      scale(0.95);
+    filter: brightness(1.05) contrast(1.05) drop-shadow(-8px 12px 16px rgba(0, 0, 0, 0.35));
+  }
+  100% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(540deg) translateX(210px) rotate(-540deg)
+      scale(1.05);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+}
+
+@keyframes orbit-smooth-8 {
+  0% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(210deg) translateX(140px) rotate(-210deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(-90px) rotate(300deg) translateX(140px) rotate(-300deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(390deg) translateX(140px) rotate(-390deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(90px) rotate(480deg) translateX(140px) rotate(-480deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(570deg) translateX(140px) rotate(-570deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-9 {
+  0% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(240deg) translateX(175px) rotate(-240deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(100px) rotate(330deg) translateX(175px) rotate(-330deg)
+      scale(0.95);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(420deg) translateX(175px) rotate(-420deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(-100px) rotate(510deg) translateX(175px) rotate(-510deg)
+      scale(0.75);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(600deg) translateX(175px) rotate(-600deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-10 {
+  0% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(270deg) translateX(195px) rotate(-270deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(-110px) rotate(360deg) translateX(195px) rotate(-360deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(450deg) translateX(195px) rotate(-450deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(110px) rotate(540deg) translateX(195px) rotate(-540deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(630deg) translateX(195px) rotate(-630deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+/* Additional orbit animations for completeness */
+@keyframes orbit-smooth-11 {
+  0% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(300deg) translateX(130px) rotate(-300deg)
+      scale(0.75);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+  25% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(-110px) rotate(390deg) translateX(130px) rotate(-390deg)
+      scale(0.8);
+    filter: brightness(0.75) contrast(0.8) drop-shadow(8px -12px 12px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(480deg) translateX(130px) rotate(-480deg)
+      scale(0.75);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -5px 8px rgba(0, 0, 0, 0.8));
+  }
+  75% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(110px) rotate(570deg) translateX(130px) rotate(-570deg)
+      scale(0.8);
+    filter: brightness(1.05) contrast(1.05) drop-shadow(-8px 12px 16px rgba(0, 0, 0, 0.35));
+  }
+  100% {
+    transform: rotateX(-45deg) rotateY(35deg) translateZ(0px) rotate(660deg) translateX(130px) rotate(-660deg)
+      scale(0.75);
+    filter: brightness(1.1) contrast(1.1) drop-shadow(10px 5px 18px rgba(255, 255, 255, 0.25));
+  }
+}
+
+@keyframes orbit-smooth-12 {
+  0% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(330deg) translateX(165px) rotate(-330deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(-90px) rotate(420deg) translateX(165px) rotate(-420deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(510deg) translateX(165px) rotate(-510deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(90px) rotate(600deg) translateX(165px) rotate(-600deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(50deg) rotateY(-40deg) translateZ(0px) rotate(690deg) translateX(165px) rotate(-690deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-13 {
+  0% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(360deg) translateX(185px) rotate(-360deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(-100px) rotate(450deg) translateX(185px) rotate(-450deg)
+      scale(0.7);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(540deg) translateX(185px) rotate(-540deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(100px) rotate(630deg) translateX(185px) rotate(-630deg)
+      scale(0.95);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-55deg) rotateY(45deg) translateZ(0px) rotate(720deg) translateX(185px) rotate(-720deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-14 {
+  0% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(390deg) translateX(220px) rotate(-390deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(-110px) rotate(480deg) translateX(220px) rotate(-480deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(570deg) translateX(220px) rotate(-570deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(110px) rotate(660deg) translateX(220px) rotate(-660deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(60deg) rotateY(-50deg) translateZ(0px) rotate(750deg) translateX(220px) rotate(-750deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-15 {
+  0% {
+    transform: rotateX(-65deg) rotateY(55deg) translateZ(0px) rotate(420deg) translateX(155px) rotate(-420deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-65deg) rotateY(55deg) translateZ(-120px) rotate(510deg) translateX(155px) rotate(-510deg)
+      scale(0.7);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-65deg) rotateY(55deg) translateZ(0px) rotate(600deg) translateX(155px) rotate(-600deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-65deg) rotateY(55deg) translateZ(120px) rotate(690deg) translateX(155px) rotate(-690deg)
+      scale(0.95);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-65deg) rotateY(55deg) translateZ(0px) rotate(780deg) translateX(155px) rotate(-780deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-16 {
+  0% {
+    transform: rotateX(70deg) rotateY(-60deg) translateZ(0px) rotate(450deg) translateX(145px) rotate(-450deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(70deg) rotateY(-60deg) translateZ(-130px) rotate(540deg) translateX(145px) rotate(-540deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(70deg) rotateY(-60deg) translateZ(0px) rotate(630deg) translateX(145px) rotate(-630deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(70deg) rotateY(-60deg) translateZ(130px) rotate(720deg) translateX(145px) rotate(-720deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(70deg) rotateY(-60deg) translateZ(0px) rotate(810deg) translateX(145px) rotate(-810deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-17 {
+  0% {
+    transform: rotateX(-75deg) rotateY(65deg) translateZ(0px) rotate(480deg) translateX(205px) rotate(-480deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-75deg) rotateY(65deg) translateZ(-140px) rotate(570deg) translateX(205px) rotate(-570deg)
+      scale(0.7);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-75deg) rotateY(65deg) translateZ(0px) rotate(660deg) translateX(205px) rotate(-660deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-75deg) rotateY(65deg) translateZ(140px) rotate(750deg) translateX(205px) rotate(-750deg)
+      scale(0.95);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-75deg) rotateY(65deg) translateZ(0px) rotate(840deg) translateX(205px) rotate(-840deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-18 {
+  0% {
+    transform: rotateX(80deg) rotateY(-70deg) translateZ(0px) rotate(510deg) translateX(125px) rotate(-510deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(80deg) rotateY(-70deg) translateZ(-150px) rotate(600deg) translateX(125px) rotate(-600deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(80deg) rotateY(-70deg) translateZ(0px) rotate(690deg) translateX(125px) rotate(-690deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(80deg) rotateY(-70deg) translateZ(150px) rotate(780deg) translateX(125px) rotate(-780deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(80deg) rotateY(-70deg) translateZ(0px) rotate(870deg) translateX(125px) rotate(-870deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+@keyframes orbit-smooth-19 {
+  0% {
+    transform: rotateX(-85deg) rotateY(75deg) translateZ(0px) rotate(540deg) translateX(215px) rotate(-540deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+  25% {
+    transform: rotateX(-85deg) rotateY(75deg) translateZ(-160px) rotate(630deg) translateX(215px) rotate(-630deg)
+      scale(0.7);
+    filter: brightness(0.6) contrast(0.7) drop-shadow(-8px -8px 8px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    transform: rotateX(-85deg) rotateY(75deg) translateZ(0px) rotate(720deg) translateX(215px) rotate(-720deg)
+      scale(0.85);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-8px -12px 16px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(-85deg) rotateY(75deg) translateZ(160px) rotate(810deg) translateX(215px) rotate(-810deg)
+      scale(0.95);
+    filter: brightness(1.2) contrast(1.15) drop-shadow(8px 8px 20px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    transform: rotateX(-85deg) rotateY(75deg) translateZ(0px) rotate(900deg) translateX(215px) rotate(-900deg)
+      scale(0.85);
+    filter: brightness(0.85) contrast(0.85) drop-shadow(8px 12px 14px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@keyframes orbit-smooth-20 {
+  0% {
+    transform: rotateX(90deg) rotateY(-80deg) translateZ(0px) rotate(570deg) translateX(135px) rotate(-570deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+  25% {
+    transform: rotateX(90deg) rotateY(-80deg) translateZ(-170px) rotate(660deg) translateX(135px) rotate(-660deg)
+      scale(0.8);
+    filter: brightness(0.7) contrast(0.8) drop-shadow(2px 10px 10px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    transform: rotateX(90deg) rotateY(-80deg) translateZ(0px) rotate(750deg) translateX(135px) rotate(-750deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(-14px 8px 15px rgba(0, 0, 0, 0.4));
+  }
+  75% {
+    transform: rotateX(90deg) rotateY(-80deg) translateZ(170px) rotate(840deg) translateX(135px) rotate(-840deg)
+      scale(1.0);
+    filter: brightness(1.3) contrast(1.2) drop-shadow(-2px -10px 20px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: rotateX(90deg) rotateY(-80deg) translateZ(0px) rotate(930deg) translateX(135px) rotate(-930deg)
+      scale(0.9);
+    filter: brightness(1.0) contrast(1.0) drop-shadow(14px -8px 15px rgba(0, 0, 0, 0.4));
+  }
+}
+
+/* Reverse orbit animation classes */
+@keyframes orbit-reverse-1 {
+  0% {
+    transform: rotateX(360deg) rotateY(0deg) translateZ(0px) rotate(360deg) translateX(180px) rotate(-360deg);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0px) rotate(0deg) translateX(180px) rotate(0deg);
+  }
+}
+
+@keyframes orbit-reverse-2 {
+  0% {
+    transform: rotateX(390deg) rotateY(0deg) translateZ(0px) rotate(390deg) translateX(150px) rotate(-390deg);
+  }
+  100% {
+    transform: rotateX(30deg) rotateY(0deg) translateZ(0px) rotate(30deg) translateX(150px) rotate(-30deg);
+  }
+}
+
+@keyframes orbit-reverse-3 {
+  0% {
+    transform: rotateX(420deg) rotateY(0deg) translateZ(0px) rotate(420deg) translateX(200px) rotate(-420deg);
+  }
+  100% {
+    transform: rotateX(60deg) rotateY(0deg) translateZ(0px) rotate(60deg) translateX(200px) rotate(-60deg);
+  }
+}
+
+@keyframes orbit-reverse-4 {
+  0% {
+    transform: rotateX(450deg) rotateY(0deg) translateZ(0px) rotate(450deg) translateX(170px) rotate(-450deg);
+  }
+  100% {
+    transform: rotateX(90deg) rotateY(0deg) translateZ(0px) rotate(90deg) translateX(170px) rotate(-90deg);
+  }
+}
+
+@keyframes orbit-reverse-5 {
+  0% {
+    transform: rotateX(480deg) rotateY(0deg) translateZ(0px) rotate(480deg) translateX(190px) rotate(-480deg);
+  }
+  100% {
+    transform: rotateX(120deg) rotateY(0deg) translateZ(0px) rotate(120deg) translateX(190px) rotate(-120deg);
+  }
+}
+
+@keyframes orbit-reverse-6 {
+  0% {
+    transform: rotateX(510deg) rotateY(0deg) translateZ(0px) rotate(510deg) translateX(160px) rotate(-510deg);
+  }
+  100% {
+    transform: rotateX(150deg) rotateY(0deg) translateZ(0px) rotate(150deg) translateX(160px) rotate(-150deg);
+  }
+}
+
+@keyframes orbit-reverse-7 {
+  0% {
+    transform: rotateX(540deg) rotateY(0deg) translateZ(0px) rotate(540deg) translateX(210px) rotate(-540deg);
+  }
+  100% {
+    transform: rotateX(180deg) rotateY(0deg) translateZ(0px) rotate(180deg) translateX(210px) rotate(-180deg);
+  }
+}
+
+@keyframes orbit-reverse-8 {
+  0% {
+    transform: rotateX(570deg) rotateY(0deg) translateZ(0px) rotate(570deg) translateX(140px) rotate(-570deg);
+  }
+  100% {
+    transform: rotateX(210deg) rotateY(0deg) translateZ(0px) rotate(210deg) translateX(140px) rotate(-210deg);
+  }
+}
+
+@keyframes orbit-reverse-9 {
+  0% {
+    transform: rotateX(600deg) rotateY(0deg) translateZ(0px) rotate(600deg) translateX(175px) rotate(-600deg);
+  }
+  100% {
+    transform: rotateX(240deg) rotateY(0deg) translateZ(0px) rotate(240deg) translateX(175px) rotate(-240deg);
+  }
+}
+
+@keyframes orbit-reverse-10 {
+  0% {
+    transform: rotateX(630deg) rotateY(0deg) translateZ(0px) rotate(630deg) translateX(195px) rotate(-630deg);
+  }
+  100% {
+    transform: rotateX(270deg) rotateY(0deg) translateZ(0px) rotate(270deg) translateX(195px) rotate(-270deg);
+  }
+}
+
+@keyframes orbit-reverse-11 {
+  0% {
+    transform: rotateX(660deg) rotateY(0deg) translateZ(0px) rotate(660deg) translateX(130px) rotate(-660deg);
+  }
+  100% {
+    transform: rotateX(300deg) rotateY(0deg) translateZ(0px) rotate(300deg) translateX(130px) rotate(-300deg);
+  }
+}
+
+@keyframes orbit-reverse-12 {
+  0% {
+    transform: rotateX(690deg) rotateY(0deg) translateZ(0px) rotate(690deg) translateX(165px) rotate(-690deg);
+  }
+  100% {
+    transform: rotateX(330deg) rotateY(0deg) translateZ(0px) rotate(330deg) translateX(165px) rotate(-330deg);
+  }
+}
+
+@keyframes orbit-reverse-13 {
+  0% {
+    transform: rotateX(720deg) rotateY(0deg) translateZ(0px) rotate(720deg) translateX(185px) rotate(-720deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(0deg) translateZ(0px) rotate(360deg) translateX(185px) rotate(-360deg);
+  }
+}
+
+@keyframes orbit-reverse-14 {
+  0% {
+    transform: rotateX(750deg) rotateY(0deg) translateZ(0px) rotate(750deg) translateX(220px) rotate(-750deg);
+  }
+  100% {
+    transform: rotateX(405deg) rotateY(0deg) translateZ(0px) rotate(405deg) translateX(220px) rotate(-405deg);
+  }
+}
+
+@keyframes orbit-reverse-15 {
+  0% {
+    transform: rotateX(780deg) rotateY(0deg) translateZ(0px) rotate(780deg) translateX(155px) rotate(-780deg);
+  }
+  100% {
+    transform: rotateX(450deg) rotateY(0deg) translateZ(0px) rotate(450deg) translateX(155px) rotate(-450deg);
+  }
+}
+
+@keyframes orbit-reverse-16 {
+  0% {
+    transform: rotateX(810deg) rotateY(0deg) translateZ(0px) rotate(810deg) translateX(145px) rotate(-810deg);
+  }
+  100% {
+    transform: rotateX(495deg) rotateY(0deg) translateZ(0px) rotate(495deg) translateX(145px) rotate(-495deg);
+  }
+}
+
+@keyframes orbit-reverse-17 {
+  0% {
+    transform: rotateX(840deg) rotateY(0deg) translateZ(0px) rotate(840deg) translateX(205px) rotate(-840deg);
+  }
+  100% {
+    transform: rotateX(525deg) rotateY(0deg) translateZ(0px) rotate(525deg) translateX(205px) rotate(-525deg);
+  }
+}
+
+@keyframes orbit-reverse-18 {
+  0% {
+    transform: rotateX(870deg) rotateY(0deg) translateZ(0px) rotate(870deg) translateX(125px) rotate(-870deg);
+  }
+  100% {
+    transform: rotateX(555deg) rotateY(0deg) translateZ(0px) rotate(555deg) translateX(125px) rotate(-555deg);
+  }
+}
+
+@keyframes orbit-reverse-19 {
+  0% {
+    transform: rotateX(900deg) rotateY(0deg) translateZ(0px) rotate(900deg) translateX(215px) rotate(-900deg);
+  }
+  100% {
+    transform: rotateX(585deg) rotateY(0deg) translateZ(0px) rotate(585deg) translateX(215px) rotate(-585deg);
+  }
+}
+
+@keyframes orbit-reverse-20 {
+  0% {
+    transform: rotateX(930deg) rotateY(0deg) translateZ(0px) rotate(930deg) translateX(135px) rotate(-930deg);
+  }
+  100% {
+    transform: rotateX(615deg) rotateY(0deg) translateZ(0px) rotate(615deg) translateX(135px) rotate(-615deg);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 1.2s ease-in-out;
+}
+
+/* Adding flip animation class */
+.animate-flip {
+  animation: flip 0.6s ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Smooth orbit animation classes */
+.animate-orbit-smooth-1 {
+  animation: orbit-smooth-1 18s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-2 {
+  animation: orbit-smooth-2 22s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-3 {
+  animation: orbit-smooth-3 16s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-4 {
+  animation: orbit-smooth-4 25s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-5 {
+  animation: orbit-smooth-5 20s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-6 {
+  animation: orbit-smooth-6 15s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-7 {
+  animation: orbit-smooth-7 28s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-8 {
+  animation: orbit-smooth-8 19s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-9 {
+  animation: orbit-smooth-9 24s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-10 {
+  animation: orbit-smooth-10 17s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-11 {
+  animation: orbit-smooth-11 21s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-12 {
+  animation: orbit-smooth-12 26s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-13 {
+  animation: orbit-smooth-13 14s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-14 {
+  animation: orbit-smooth-14 23s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-15 {
+  animation: orbit-smooth-15 30s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-16 {
+  animation: orbit-smooth-16 18s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-17 {
+  animation: orbit-smooth-17 27s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-18 {
+  animation: orbit-smooth-18 32s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-19 {
+  animation: orbit-smooth-19 13s ease-in-out infinite;
+}
+
+.animate-orbit-smooth-20 {
+  animation: orbit-smooth-20 29s ease-in-out infinite;
+}
+
+/* Reverse orbit animation classes */
+.animate-orbit-reverse-1 {
+  animation: orbit-reverse-1 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-2 {
+  animation: orbit-reverse-2 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-3 {
+  animation: orbit-reverse-3 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-4 {
+  animation: orbit-reverse-4 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-5 {
+  animation: orbit-reverse-5 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-6 {
+  animation: orbit-reverse-6 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-7 {
+  animation: orbit-reverse-7 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-8 {
+  animation: orbit-reverse-8 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-9 {
+  animation: orbit-reverse-9 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-10 {
+  animation: orbit-reverse-10 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-11 {
+  animation: orbit-reverse-11 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-12 {
+  animation: orbit-reverse-12 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-13 {
+  animation: orbit-reverse-13 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-14 {
+  animation: orbit-reverse-14 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-15 {
+  animation: orbit-reverse-15 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-16 {
+  animation: orbit-reverse-16 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-17 {
+  animation: orbit-reverse-17 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-18 {
+  animation: orbit-reverse-18 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-19 {
+  animation: orbit-reverse-19 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-orbit-reverse-20 {
+  animation: orbit-reverse-20 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
